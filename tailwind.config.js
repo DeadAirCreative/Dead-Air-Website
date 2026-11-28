@@ -19,7 +19,7 @@ module.exports = {
         },
         paper: {
           DEFAULT: "#F6F5F1",
-          muted: "#A6A39B",
+          muted: "#F6F5F1",
         },
         signal: {
           DEFAULT: "#FF3B2F",

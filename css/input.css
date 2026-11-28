@@ -35,6 +35,13 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'SG85 Chison';
+  src: url('../fonts/SG85-CHISON1.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Registered so the spotlight glow radius transitions smoothly on hover
    (unregistered custom properties snap instead of interpolating). Browsers
@@ -65,7 +72,8 @@
     @apply bg-ink text-paper font-body antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-bold tracking-tight;
+    @apply font-normal tracking-tight;
+    font-family: 'SG85 Chison', 'Devil Breeze', Arial, sans-serif;
   }
   ::selection {
     @apply bg-signal text-ink;
