@@ -36,8 +36,8 @@
   font-display: swap;
 }
 @font-face {
-  font-family: 'SG85 Chison';
-  src: url('../fonts/SG85-CHISON1.ttf') format('truetype');
+  font-family: 'Bebas Neue';
+  src: url('../fonts/BebasNeue-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -72,8 +72,8 @@
     @apply bg-ink text-paper font-body antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-normal tracking-tight;
-    font-family: 'SG85 Chison', 'Devil Breeze', Arial, sans-serif;
+    @apply font-normal tracking-tight uppercase;
+    font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
   }
   ::selection {
     @apply bg-signal text-ink;
@@ -104,17 +104,20 @@
     @apply inline-flex items-center justify-center gap-2 rounded-none px-7 py-4 font-display font-bold uppercase tracking-wide text-sm transition-all duration-200 ease-out-expo min-h-[3rem];
   }
   .btn-primary {
-    @apply btn bg-signal text-white hover:bg-signal-hover active:translate-y-px;
+    @apply btn bg-signal text-white hover:bg-signal-hover active:translate-y-px font-normal;
+    font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
   }
   .btn-outline {
-    @apply btn border-2 border-paper text-paper hover:bg-paper hover:text-ink;
+    @apply btn border-2 border-paper text-paper hover:bg-paper hover:text-ink font-normal;
+    font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
   }
   .btn-ghost {
     @apply btn border-2 border-border text-paper hover:border-paper;
   }
 
   .nav-link {
-    @apply relative font-display text-sm font-semibold uppercase tracking-wide text-paper/80 transition-colors duration-200 hover:text-paper;
+    @apply relative text-base font-normal uppercase tracking-wide text-paper/80 transition-colors duration-200 hover:text-paper;
+    font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
   }
   .nav-link::after {
     content: "";
@@ -164,6 +167,19 @@
   }
   .portfolio-card-caption {
     @apply absolute inset-x-0 bottom-0 p-5;
+  }
+  .portfolio-card-caption .font-display {
+    font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
+  }
+  .stat-band-title.font-display {
+    font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
+  }
+  #contact-form label {
+    font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
+    font-size: 1rem;
+  }
+  [data-faq-trigger] .font-display {
+    font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
   }
   .portfolio-card-expand {
     @apply absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-ink/60 text-paper opacity-0 backdrop-blur transition-opacity duration-300;

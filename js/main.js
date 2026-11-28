@@ -178,6 +178,13 @@
       ["touchstart", "click", "scroll"].forEach(function (evt) {
         document.addEventListener(evt, heroPlay, { once: true, passive: true });
       });
+      // Belt-and-suspenders for the `loop` attribute: some browsers (older
+      // iOS Safari in particular) don't reliably restart a looping video on
+      // their own, especially one under script control like this one.
+      heroVideo.addEventListener("ended", function () {
+        heroVideo.currentTime = 0;
+        heroPlay();
+      });
       // Pause the loop while the hero is scrolled out of view
       var heroInView = true;
       if ("IntersectionObserver" in window) {

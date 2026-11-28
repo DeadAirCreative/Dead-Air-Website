@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="canonical" href="https://www.deadaircreative.net/">
-<link rel="stylesheet" href="css/output.css?v=1795897437">
+<link rel="stylesheet" href="css/output.css?v=1795903198">
 </head>
 <body>
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-signal focus:text-white focus:px-4 focus:py-3 focus:font-display focus:font-bold focus:uppercase">Skip to content</a>
@@ -35,7 +35,7 @@
       <a href="contact.html" class="nav-link">Contact</a>
     </nav>
     <div class="flex items-center gap-4">
-      <a href="contact.html" class="hidden lg:inline-flex btn-primary text-xs px-5 py-3">Get Free Quote</a>
+      <a href="contact.html" class="hidden lg:inline-flex btn-primary text-sm px-5 py-3">Free Quote</a>
       <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-paper" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
         <svg id="icon-open" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         <svg id="icon-close" class="h-7 w-7 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
@@ -49,7 +49,7 @@
       <a href="portfolio.html" class="font-display text-2xl font-bold uppercase text-paper">Portfolio</a>
       <a href="about.html" class="font-display text-2xl font-bold uppercase text-paper">About</a>
       <a href="contact.html" class="font-display text-2xl font-bold uppercase text-paper">Contact</a>
-      <a href="contact.html" class="btn-primary mt-2 w-full">Get Free Quote</a>
+      <a href="contact.html" class="btn-primary text-base mt-2 w-full">Free Quote</a>
     </nav>
   </div>
 </header>
@@ -76,8 +76,8 @@
       <div id="hero-titles" class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center pointer-events-none container-px">
         <p id="hero-eyebrow" class="eyebrow mb-6"><span class="live-dot" aria-hidden="true"></span> We Cover All Creative Media Your Business Requires</p>
         <h1 class="text-hero uppercase text-paper">
-          <span id="hero-title-left" class="block">Content</span>
-          <span id="hero-title-right" class="block">That Cuts Through The Noise.</span>
+          <span id="hero-title-left" class="block">Content That</span>
+          <span id="hero-title-right" class="block">Cuts Through The Noise.</span>
         </h1>
       </div>
 
@@ -127,25 +127,29 @@
   </section>
 
   <!-- BENEFITS -->
-  <section class="section border-t border-border bg-surface/40">
-    <div class="container-px max-w-content mx-auto">
+  <section class="section border-t border-border bg-surface/40 relative overflow-hidden">
+    <img src="images/brand/logo-mark.png" alt="" aria-hidden="true" class="hidden lg:block pointer-events-none select-none absolute left-[27%] top-[58%] -translate-y-1/2 w-[72rem] max-w-none opacity-[0.06]">
+    <div class="container-px max-w-content mx-auto relative z-10">
       <p class="eyebrow mb-4 reveal">Why It Matters</p>
       <h2 class="text-display-lg max-w-2xl mb-14 reveal" style="transition-delay:80ms">What Bold Content Actually Gets You.</h2>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="card reveal" style="transition-delay:80ms">
-          <svg class="h-8 w-8 text-signal mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3 class="font-display text-xl font-bold uppercase mb-3">Reach &amp; Engagement</h3>
-          <p class="text-paper-muted">Increased online engagement and reach across your social platforms.</p>
+      <div class="flex flex-col gap-6">
+        <div class="reveal" style="transition-delay:80ms; width:100vw; margin-left:calc(50% - 50vw);">
+          <div class="card max-w-2xl border-l-0 pl-[calc(max(0px,(100vw_-_1400px)/2)_+_1.5rem)] sm:pl-[calc(max(0px,(100vw_-_1400px)/2)_+_2.5rem)] lg:pl-[calc(max(0px,(100vw_-_1400px)/2)_+_4rem)]">
+            <h3 class="text-4xl font-bold uppercase mb-3 text-signal">Reach &amp; Engagement</h3>
+            <p class="text-paper-muted">Increased online engagement and reach across your social platforms.</p>
+          </div>
         </div>
-        <div class="card reveal" style="transition-delay:160ms">
-          <svg class="h-8 w-8 text-signal mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3 class="font-display text-xl font-bold uppercase mb-3">Brand Recognition</h3>
-          <p class="text-paper-muted">Improved brand awareness and recognition with the people most likely to become your customers.</p>
+        <div class="reveal" style="transition-delay:160ms; width:100vw; margin-left:calc(50% - 50vw);">
+          <div class="card max-w-2xl border-l-0 pl-[calc(max(0px,(100vw_-_1400px)/2)_+_1.5rem)] sm:pl-[calc(max(0px,(100vw_-_1400px)/2)_+_2.5rem)] lg:pl-[calc(max(0px,(100vw_-_1400px)/2)_+_4rem)]">
+            <h3 class="text-4xl font-bold uppercase mb-3 text-signal">Brand Recognition</h3>
+            <p class="text-paper-muted">Improved brand awareness and recognition with the people most likely to become your customers.</p>
+          </div>
         </div>
-        <div class="card reveal" style="transition-delay:240ms">
-          <svg class="h-8 w-8 text-signal mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3 class="font-display text-xl font-bold uppercase mb-3">Loyalty &amp; Repeat Business</h3>
-          <p class="text-paper-muted">Content that builds trust over time, turning first-time customers into regulars who keep coming back.</p>
+        <div class="reveal" style="transition-delay:240ms; width:100vw; margin-left:calc(50% - 50vw);">
+          <div class="card max-w-2xl border-l-0 pl-[calc(max(0px,(100vw_-_1400px)/2)_+_1.5rem)] sm:pl-[calc(max(0px,(100vw_-_1400px)/2)_+_2.5rem)] lg:pl-[calc(max(0px,(100vw_-_1400px)/2)_+_4rem)]">
+            <h3 class="text-4xl font-bold uppercase mb-3 text-signal">Loyalty &amp; Repeat Business</h3>
+            <p class="text-paper-muted">Content that builds trust over time, turning first-time customers into regulars who keep coming back.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -166,7 +170,7 @@
           <video src="images/portfolio/video/home-hero.mp4?v=1795386433" poster="images/portfolio/home-hero-poster.webp?v=1795386433" class="h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
         </div>
         <div class="p-6 border-t border-border">
-          <h3 class="font-display text-xl font-bold uppercase">Video Content</h3>
+          <h3 class="text-xl font-bold uppercase">Video Content</h3>
           <p class="mt-2 text-sm text-paper-muted">Reels, ads and brand films built for the scroll.</p>
         </div>
       </a>
@@ -178,7 +182,7 @@
           </div>
         </div>
         <div class="p-6 border-t border-border">
-          <h3 class="font-display text-xl font-bold uppercase">Photography</h3>
+          <h3 class="text-xl font-bold uppercase">Photography</h3>
           <p class="mt-2 text-sm text-paper-muted">Product, interior and lifestyle shots that sell the feeling.</p>
         </div>
       </a>
@@ -187,7 +191,7 @@
           <img src="images/portfolio/gorilla-fitness.webp" alt="Gorilla Fitness brand concept poster" class="h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105">
         </div>
         <div class="p-6 border-t border-border">
-          <h3 class="font-display text-xl font-bold uppercase">Graphic Design</h3>
+          <h3 class="text-xl font-bold uppercase">Graphic Design</h3>
           <p class="mt-2 text-sm text-paper-muted">Website and social graphics that keep your brand consistent everywhere.</p>
         </div>
       </a>
@@ -224,7 +228,7 @@
       </div>
     </div>
     <div>
-      <h3 class="font-display text-sm font-bold uppercase tracking-wide mb-4">Navigate</h3>
+      <h3 class="text-sm font-bold uppercase tracking-wide mb-4">Navigate</h3>
       <ul class="space-y-3 text-paper-muted">
         <li><a href="index.html" class="hover:text-paper transition-colors">Home</a></li>
         <li><a href="services.html" class="hover:text-paper transition-colors">Services</a></li>
@@ -234,7 +238,7 @@
       </ul>
     </div>
     <div>
-      <h3 class="font-display text-sm font-bold uppercase tracking-wide mb-4">Get In Touch</h3>
+      <h3 class="text-sm font-bold uppercase tracking-wide mb-4">Get In Touch</h3>
       <ul class="space-y-3 text-paper-muted">
         <li><a href="mailto:hello@deadaircreative.net" class="hover:text-paper transition-colors">hello@deadaircreative.net</a></li>
         <li>Serving businesses across Ireland &amp; Northern Ireland</li>
@@ -250,6 +254,6 @@
 </footer>
 
 <script src="js/portfolio-data.js?v=1795387249"></script>
-<script src="js/main.js?v=1795387249"></script>
+<script src="js/main.js?v=1795902991"></script>
 </body>
 </html>
