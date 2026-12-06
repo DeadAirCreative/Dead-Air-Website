@@ -729,5 +729,45 @@ var PORTFOLIO_PROJECTS = {
         "src": "images/portfolio/full/gorilla-fitness/010.webp"
       }
     ]
+  },
+  "sliabh-dubh": {
+    "title": "Sliabh Dubh",
+    "tag": "Graphic Design",
+    "description": "Full brand identity concept for Sliabh Dubh (Irish for \"Black Mountain\"), a concept coffee shop built around the tagline \"Find Your Altitude.\" A badge logo, packaging, menu design, shop awning and merch mockups to show the brand in the wild.",
+    "isPhotography": false,
+    "media": [
+      {
+        "type": "image",
+        "src": "images/portfolio/full/sliabh-dubh/001.webp"
+      },
+      {
+        "type": "image",
+        "src": "images/portfolio/full/sliabh-dubh/002.webp"
+      },
+      {
+        "type": "image",
+        "src": "images/portfolio/full/sliabh-dubh/003.webp"
+      },
+      {
+        "type": "image",
+        "src": "images/portfolio/full/sliabh-dubh/004.webp"
+      },
+      {
+        "type": "image",
+        "src": "images/portfolio/full/sliabh-dubh/005.webp"
+      },
+      {
+        "type": "image",
+        "src": "images/portfolio/full/sliabh-dubh/006.webp"
+      },
+      {
+        "type": "image",
+        "src": "images/portfolio/full/sliabh-dubh/007.webp"
+      },
+      {
+        "type": "image",
+        "src": "images/portfolio/full/sliabh-dubh/008.webp"
+      }
+    ]
   }
 };

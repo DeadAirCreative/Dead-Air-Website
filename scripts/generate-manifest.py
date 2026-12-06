@@ -104,6 +104,15 @@ PROJECTS = [
         "hasVideos": False,
         "isPhotography": False,
     },
+    {
+        "slug": "sliabh-dubh",
+        "title": "Sliabh Dubh",
+        "tag": "Graphic Design",
+        "description": "Full brand identity concept for Sliabh Dubh (Irish for \"Black Mountain\"), a concept coffee shop built around the tagline \"Find Your Altitude.\" A badge logo, packaging, menu design, shop awning and merch mockups to show the brand in the wild.",
+        "hasPhotos": True,
+        "hasVideos": False,
+        "isPhotography": False,
+    },
 ]
 
 def interleave(photos, videos):

@@ -49,9 +49,22 @@
     var heroTitleLeft = document.getElementById("hero-title-left");
     var heroTitleRight = document.getElementById("hero-title-right");
     var heroEyebrow = document.getElementById("hero-eyebrow");
-    var heroHintLeft = document.getElementById("hero-hint-left");
     var heroHintRight = document.getElementById("hero-hint-right");
     var heroCopy = document.getElementById("hero-copy");
+    // "Scroll Down" stays visible until the visitor actually scrolls — no
+    // time-based auto-hide. Once dismissed it stays gone; scrolling back to
+    // the top doesn't bring it back.
+    var hintDismissed = false;
+    var dismissHint = function () {
+      if (hintDismissed) return;
+      hintDismissed = true;
+      // The pulse animation drives opacity on an infinite loop and otherwise
+      // keeps overriding a plain style/transition change on the same
+      // property — it has to be stopped, not just out-opacity'd.
+      heroHintRight.classList.remove("animate-pulse-dot");
+      heroHintRight.style.transition = "opacity 0.8s ease";
+      heroHintRight.style.opacity = "0";
+    };
     var reduceMotionHero = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotionHero) {
@@ -89,22 +102,18 @@
         var travel = rect.height - vh;
         var p = travel > 0 ? Math.min(Math.max(-rect.top / travel, 0), 1) : 1;
 
-        // The frame opens as a tall centre column and expands out from the
-        // sides (the object-cover crop reveals the reel's edges as the width
-        // grows), rather than a small card inflating in both directions.
-        // Desktop keeps the reel's native 16:9; mobile crops to 4:5 portrait,
-        // because a landscape strip on a phone is a sliver of screen and the
-        // headline dwarfs it. hwRatio is height/width.
+        // The frame renders at full size immediately (not grown from a small
+        // card via scroll) — only the headline builds in as the page
+        // scrolls. Desktop keeps the reel's native 16:9; mobile crops to 4:5
+        // portrait, because a landscape strip on a phone is a sliver of
+        // screen and the headline dwarfs it. hwRatio is height/width.
         var mobile = vw < 768;
         var hwRatio = mobile ? 1.25 : 0.5625;
         var maxH = Math.min(vh * 0.82, 900);
         var targetW = Math.min(vw * 0.92, maxH / hwRatio);
         var targetH = targetW * hwRatio;
-        var startW = vw * (mobile ? 0.62 : 0.38);
-        var startH = targetH * (mobile ? 0.92 : 0.88);
-        var frameH = startH + (targetH - startH) * p;
-        heroMedia.style.width = startW + (targetW - startW) * p + "px";
-        heroMedia.style.height = frameH + "px";
+        heroMedia.style.width = targetW + "px";
+        heroMedia.style.height = targetH + "px";
 
         // On mobile the eyebrow lives in the black band above the frame, not
         // over the video: centre it vertically between the header and the
@@ -112,7 +121,7 @@
         // phone height, clamped so it never tucks under the 80px header.
         // Desktop keeps it in the centred title stack (clear the overrides).
         if (mobile) {
-          var frameTop = (vh - frameH) / 2;
+          var frameTop = (vh - targetH) / 2;
           var ebTop = (81 + frameTop) / 2 - (heroEyebrow.offsetHeight || 32) / 2;
           if (ebTop < 84) ebTop = 84;
           heroEyebrow.style.top = ebTop + "px";
@@ -124,12 +133,15 @@
 
         // Eyebrow leads the reveal, then the headline builds word by word
         // across the scroll, settling fully visible over the expanded reel.
-        var eq = Math.min(Math.max((p - 0.02) / 0.1, 0), 1);
+        // Both start well after the "Scroll Down" hint has cleared (gone by
+        // p=0.1) so the headline doesn't feel like it's racing in right on
+        // the hint's heels — there's a deliberate pause first.
+        var eq = Math.min(Math.max((p - 0.2) / 0.1, 0), 1);
         heroEyebrow.style.opacity = String(eq);
         heroEyebrow.style.transform = "translateY(" + (1 - eq) * 10 + "px)";
 
-        var revealStart = 0.08;
-        var revealSpan = 0.62;
+        var revealStart = 0.3;
+        var revealSpan = 0.36;
         var wordWindow = 0.16;
         for (var i = 0; i < heroWords.length; i++) {
           var q = (p - (revealStart + (revealSpan * i) / heroWords.length)) / wordWindow;
@@ -138,12 +150,9 @@
           heroWords[i].style.transform = "translateY(" + (1 - q) * 0.45 + "em)";
         }
 
-        var slide = p * (vw < 768 ? 120 : 90);
-        heroHintLeft.style.transform = "translateX(" + -slide + "vw)";
-        heroHintRight.style.transform = "translateX(" + slide + "vw)";
-        var hintFade = String(Math.max(1 - p * 1.6, 0));
-        heroHintLeft.style.opacity = hintFade;
-        heroHintRight.style.opacity = hintFade;
+        // Only shown at rest — the instant the visitor scrolls at all it
+        // should be gone, well before the headline reveal even begins.
+        if (!hintDismissed && p > 0.001) dismissHint();
 
         heroBg.style.opacity = String(1 - p);
         // Scrim deepens slightly as the headline lands so white text stays
@@ -181,6 +190,15 @@
       // Belt-and-suspenders for the `loop` attribute: some browsers (older
       // iOS Safari in particular) don't reliably restart a looping video on
       // their own, especially one under script control like this one.
+      // timeupdate catches the loop point proactively rather than relying on
+      // `ended`, since looping media isn't guaranteed to emit that event at
+      // all — this fires just before the true end regardless.
+      heroVideo.addEventListener("timeupdate", function () {
+        if (heroVideo.duration && heroVideo.currentTime >= heroVideo.duration - 0.15) {
+          heroVideo.currentTime = 0;
+          heroPlay();
+        }
+      });
       heroVideo.addEventListener("ended", function () {
         heroVideo.currentTime = 0;
         heroPlay();

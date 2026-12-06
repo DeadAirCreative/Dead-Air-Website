@@ -181,6 +181,9 @@
   [data-faq-trigger] .font-display {
     font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
   }
+  #hero-hint-right {
+    font-family: 'Bebas Neue', 'Devil Breeze', Arial, sans-serif;
+  }
   .portfolio-card-expand {
     @apply absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-ink/60 text-paper opacity-0 backdrop-blur transition-opacity duration-300;
   }
