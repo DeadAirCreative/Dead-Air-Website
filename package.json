@@ -6,8 +6,7 @@
   "scripts": {
     "build:css": "tailwindcss -i ./css/input.css -o ./css/output.css --minify",
     "watch:css": "tailwindcss -i ./css/input.css -o ./css/output.css --watch",
-    "serve": "python3 -m http.server 8080",
-    "serve:edit": "node scripts/dev-server.js"
+    "serve": "python3 -m http.server 8080"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.13"
